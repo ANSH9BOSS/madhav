@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { BRAND_MEDIA } from "@/assets/media";
 import { Container } from "@/components/Container";
+import { AnimatedLink } from "@/components/motion";
 import { ROUTES } from "@/config/routes";
 import { BUSINESS_INFO } from "@/content/business";
 import { PRICING_INFO } from "@/content/pricing";
@@ -181,28 +181,16 @@ export function AboutStudioSection() {
             </p>
 
             <div className="about-reveal pt-1">
-              <Link to={ROUTES.about} className="editorial-link">
-                <span>Learn More</span>
-                <svg
-                  className="editorial-link-arrow"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+              <AnimatedLink to={ROUTES.about} label="Learn More" cursor="explore" />
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div ref={mediaMaskRef} className="about-media-mask aspect-[512/279] w-full overflow-hidden bg-surface-low">
+            <div
+              ref={mediaMaskRef}
+              data-cursor="view"
+              className="about-media-mask aspect-[512/279] w-full overflow-hidden bg-surface-low"
+            >
               <img
                 ref={mediaImgRef}
                 src={BRAND_MEDIA.studioProduction.src}

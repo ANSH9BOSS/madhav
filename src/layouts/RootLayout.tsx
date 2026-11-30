@@ -4,6 +4,13 @@ import type Lenis from "lenis";
 import { createSmoothScroll } from "@/animations/lenis";
 import { BrandMark } from "@/components/BrandMark";
 import { CinematicIntro } from "@/components/CinematicIntro";
+import {
+  CustomCursor,
+  markFolioMenuNavigation,
+  MotionProvider,
+  PageTransition,
+  ScrollProgress,
+} from "@/components/motion";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import FolioFoldMenu, { type FoldLink } from "@/components/ui/folio-fold-menu";
 import { ROUTES } from "@/config/routes";
@@ -68,41 +75,50 @@ export function RootLayout() {
   );
 
   return (
-    <LenisContext.Provider value={lenis}>
-      <IntroContext.Provider value={introContextValue}>
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <ScrollToTop />
-        <FolioFoldMenu
-          accent="#f6d475"
-          links={GLOBAL_NAV_LINKS}
-          headerVisible={introRevealing}
-          brand={
-            <Link
-              to={ROUTES.home}
-              aria-label="Madhav Creatix — Home"
-              className="inline-flex shrink-0 items-center transition-opacity duration-150 hover:opacity-85"
-            >
-              <BrandMark size="sm" />
-            </Link>
-          }
-        >
-          <div id="app-shell" className="relative min-h-[100svh] w-full bg-bg text-ink">
-            <main id="main-content" className="w-full">
-              <Outlet />
-            </main>
-          </div>
-        </FolioFoldMenu>
+    <MotionProvider>
+      <LenisContext.Provider value={lenis}>
+        <IntroContext.Provider value={introContextValue}>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <ScrollToTop />
+          <ScrollProgress />
+          <CustomCursor />
 
-        {!introComplete && (
-          <CinematicIntro
-            active={!introComplete}
-            onRevealStart={handleIntroRevealStart}
-            onComplete={handleIntroComplete}
-          />
-        )}
-      </IntroContext.Provider>
-    </LenisContext.Provider>
+          <FolioFoldMenu
+            accent="#f6d475"
+            links={GLOBAL_NAV_LINKS}
+            headerVisible={introRevealing}
+            onNavigate={() => markFolioMenuNavigation()}
+            brand={
+              <Link
+                to={ROUTES.home}
+                onClick={() => markFolioMenuNavigation()}
+                aria-label="Madhav Creatix — Home"
+                className="inline-flex shrink-0 items-center transition-opacity duration-150 hover:opacity-85"
+              >
+                <BrandMark size="sm" />
+              </Link>
+            }
+          >
+            <div id="app-shell" className="relative min-h-[100svh] w-full bg-bg text-ink">
+              <main id="main-content" className="w-full">
+                <PageTransition>
+                  <Outlet />
+                </PageTransition>
+              </main>
+            </div>
+          </FolioFoldMenu>
+
+          {!introComplete && (
+            <CinematicIntro
+              active={!introComplete}
+              onRevealStart={handleIntroRevealStart}
+              onComplete={handleIntroComplete}
+            />
+          )}
+        </IntroContext.Provider>
+      </LenisContext.Provider>
+    </MotionProvider>
   );
 }

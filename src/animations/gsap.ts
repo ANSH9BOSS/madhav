@@ -1,32 +1,19 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MOTION_CONFIG } from "./motionConfig";
 
 let registered = false;
 
 export function ensureGsapRegistered(): void {
   if (registered || typeof window === "undefined") return;
   gsap.registerPlugin(ScrollTrigger);
+  gsap.ticker.lagSmoothing(500, 33);
   registered = true;
 }
 
 ensureGsapRegistered();
 
-export const MOTION = {
-  ease: {
-    editorial: "power3.out",
-    smooth: "power2.out",
-    exit: "power2.in",
-  },
-  duration: {
-    fast: 0.22,
-    base: 0.65,
-    slow: 0.95,
-  },
-  stagger: {
-    tight: 0.06,
-    base: 0.1,
-  },
-} as const;
+export const MOTION = MOTION_CONFIG;
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
@@ -51,11 +38,11 @@ export function createRevealAnimation(
   }
 
   const {
-    y = 28,
-    duration = MOTION.duration.base,
+    y = 26,
+    duration = MOTION_CONFIG.duration.base,
     delay = 0,
     stagger = 0,
-    start = "top 85%",
+    start = MOTION_CONFIG.trigger.start,
   } = options;
 
   const triggerElement =
@@ -70,7 +57,7 @@ export function createRevealAnimation(
       duration,
       delay,
       stagger,
-      ease: MOTION.ease.editorial,
+      ease: MOTION_CONFIG.ease.editorial,
       clearProps: "transform",
       scrollTrigger: triggerElement
         ? {
@@ -95,7 +82,11 @@ export function createParallaxAnimation(
 ): gsap.core.Tween | null {
   if (prefersReducedMotion()) return null;
 
-  const { yPercent = -10, start = "top bottom", end = "bottom top" } = options;
+  const {
+    yPercent = -10,
+    start = MOTION_CONFIG.trigger.scrubStart,
+    end = MOTION_CONFIG.trigger.scrubEnd,
+  } = options;
   const triggerElement =
     Array.isArray(target) ? (target[0] as Element | undefined) : (target as Element);
 

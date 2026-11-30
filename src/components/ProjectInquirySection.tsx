@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { Container } from "@/components/Container";
+import { MagneticButton } from "@/components/motion";
 import { ROUTES } from "@/config/routes";
 import { BUSINESS_INFO } from "@/content/business";
 import { PRICING_INFO } from "@/content/pricing";
@@ -98,32 +98,19 @@ export function ProjectInquirySection() {
           </p>
 
           <div className="inq-reveal mt-10 flex flex-wrap items-center gap-4">
-            <Link to={ROUTES.contact} className="hero-btn hero-btn-primary">
-              <span>Start a Project</span>
-              <svg
-                className="hero-btn-arrow"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
+            <MagneticButton to={ROUTES.contact} variant="primary" withArrow cursor="explore">
+              Start a Project
+            </MagneticButton>
 
-            <a
+            <MagneticButton
               href={BUSINESS_INFO.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-btn hero-btn-secondary"
+              variant="secondary"
+              cursor="click"
             >
-              <span>WhatsApp {BUSINESS_INFO.contact.phoneDisplay}</span>
-            </a>
+              WhatsApp {BUSINESS_INFO.contact.phoneDisplay}
+            </MagneticButton>
           </div>
 
           <div className="inq-reveal mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-ink-faint">

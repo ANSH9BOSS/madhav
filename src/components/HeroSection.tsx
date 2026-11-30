@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { BRAND_MEDIA } from "@/assets/media";
 import { Container } from "@/components/Container";
+import { MagneticButton } from "@/components/motion";
 import { ROUTES } from "@/config/routes";
 import { BUSINESS_INFO } from "@/content/business";
 import { useIntroState } from "@/hooks/useIntroState";
@@ -337,30 +337,24 @@ export function HeroSection() {
           </h1>
 
           <div ref={ctaWrapRef} className="hero-cta-row">
-            <Link to={ROUTES.work} className="hero-btn hero-btn-primary hero-cta-item">
-              <span>Explore Our Work</span>
-              <svg
-                className="hero-btn-arrow"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-
-            <Link
-              to={ROUTES.contact}
-              className="hero-btn hero-btn-secondary hero-cta-item"
+            <MagneticButton
+              to={ROUTES.work}
+              variant="primary"
+              withArrow
+              cursor="explore"
+              className="hero-cta-item"
             >
-              <span>Start a Project</span>
-            </Link>
+              Explore Our Work
+            </MagneticButton>
+
+            <MagneticButton
+              to={ROUTES.contact}
+              variant="secondary"
+              cursor="click"
+              className="hero-cta-item"
+            >
+              Start a Project
+            </MagneticButton>
           </div>
         </div>
       </Container>

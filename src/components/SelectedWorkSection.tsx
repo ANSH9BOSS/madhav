@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { Container } from "@/components/Container";
+import { AnimatedLink, SectionSeparatorSVG } from "@/components/motion";
 import { ROUTES } from "@/config/routes";
 import { CLIENT_PROJECTS } from "@/content/clients";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -147,23 +147,12 @@ export function SelectedWorkSection() {
             </p>
           </div>
 
-          <Link to={ROUTES.work} className="editorial-link text-primary">
-            <span>View All Work</span>
-            <svg
-              className="editorial-link-arrow"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <AnimatedLink
+            to={ROUTES.work}
+            label="View All Work"
+            cursor="explore"
+            className="text-primary"
+          />
         </div>
 
         <div className="space-y-20 sm:space-y-28">
@@ -178,7 +167,10 @@ export function SelectedWorkSection() {
               >
                 {isLead ? (
                   <div className="space-y-8">
-                    <div className="work-media-mask aspect-[16/9] w-full overflow-hidden bg-surface-low">
+                    <div
+                      data-cursor="view"
+                      className="work-media-mask aspect-[16/9] w-full overflow-hidden bg-surface-low"
+                    >
                       <img
                         src={project.media.src}
                         alt={project.media.alt}
@@ -227,7 +219,10 @@ export function SelectedWorkSection() {
                         mediaFirst ? "lg:order-1" : "lg:order-2"
                       }`}
                     >
-                      <div className="work-media-mask aspect-[512/286] w-full overflow-hidden bg-surface-low">
+                      <div
+                        data-cursor="view"
+                        className="work-media-mask aspect-[512/286] w-full overflow-hidden bg-surface-low"
+                      >
                         <img
                           src={project.media.src}
                           alt={project.media.alt}
@@ -278,24 +273,15 @@ export function SelectedWorkSection() {
           })}
         </div>
 
-        <div className="mt-16 flex justify-start border-t border-line pt-10 sm:mt-20">
-          <Link to={ROUTES.work} className="editorial-link text-lg">
-            <span>View All {CLIENT_PROJECTS.length} Client Case Studies</span>
-            <svg
-              className="editorial-link-arrow"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+        <SectionSeparatorSVG className="mt-16 sm:mt-20" />
+
+        <div className="mt-10 flex justify-start">
+          <AnimatedLink
+            to={ROUTES.work}
+            label={`View All ${CLIENT_PROJECTS.length} Client Case Studies`}
+            cursor="explore"
+            className="text-lg"
+          />
         </div>
       </Container>
     </section>

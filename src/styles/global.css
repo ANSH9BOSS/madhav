@@ -1457,7 +1457,294 @@ body.ci-scroll-locked {
   }
 }
 
+/* ==========================================================================
+   Global Advanced Motion System & About Editorial Styles
+   ========================================================================== */
 
+/* Descender & italic glyph safe masking containers */
+.rt-mask-block {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.14em;
+  padding-bottom: 0.26em;
+  padding-inline: 0.08em;
+  margin-top: -0.14em;
+  margin-bottom: -0.22em;
+  margin-inline: -0.08em;
+}
 
+.rt-mask-inline {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-top: 0.12em;
+  padding-bottom: 0.24em;
+  padding-inline: 0.05em;
+  margin-top: -0.12em;
+  margin-bottom: -0.2em;
+  margin-inline: -0.05em;
+}
 
+.rt-unit {
+  will-change: transform, opacity;
+}
 
+/* Rotating circular studio SVG emblem */
+.mc-emblem-spin {
+  transform-origin: 90px 90px;
+  animation: mcEmblemRotate 26s linear infinite;
+}
+
+@keyframes mcEmblemRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dual-layer rolling editorial link */
+.mc-alink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-alink:hover,
+.mc-alink:focus-visible {
+  color: var(--color-primary);
+}
+
+.mc-alink-track {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.35;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.mc-alink-slot {
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-alink-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  color: var(--color-primary);
+}
+
+.mc-alink:hover .mc-alink-slot,
+.mc-alink:focus-visible .mc-alink-slot {
+  transform: translate3d(0, -100%, 0);
+}
+
+.mc-alink-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+
+.mc-alink-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-alink:hover .mc-alink-line::after,
+.mc-alink:focus-visible .mc-alink-line::after {
+  transform: scaleX(1);
+}
+
+.mc-alink:hover .editorial-link-arrow,
+.mc-alink:focus-visible .editorial-link-arrow {
+  transform: translateX(4px);
+}
+
+/* Top document scroll progress bar */
+.mc-scroll-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: calc(var(--z-header) + 5);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.mc-scroll-progress-wrap[data-visible="true"] {
+  opacity: 1;
+}
+
+html.ffm-scroll-locked .mc-scroll-progress-wrap,
+html.ci-scroll-locked .mc-scroll-progress-wrap {
+  opacity: 0;
+}
+
+.mc-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Desktop fine-pointer custom cursor */
+.mc-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mc-cursor-layer[data-visible="true"] {
+  opacity: 1;
+}
+
+.mc-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  will-change: transform;
+}
+
+.mc-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 212, 117, 0.45);
+  background-color: rgba(5, 5, 5, 0.14);
+  will-change: transform, width, height;
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.mc-cursor-ring-interactive {
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-color: var(--color-primary);
+  background-color: rgba(246, 212, 117, 0.08);
+}
+
+.mc-cursor-ring-expanded {
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-color: var(--color-primary);
+  background-color: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.mc-cursor-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Route transition editorial curtain */
+.mc-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-intro) - 5);
+  background-color: var(--color-bg);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: clip-path, opacity;
+}
+
+.mc-page-curtain-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+}
+
+/* About page editorial refinements */
+.about-hero-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.65rem, 6.2vw, 5.75rem);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.about-portrait-card {
+  position: relative;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1.5rem;
+}
+
+.about-philosophy-index {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 4.5vw, 4rem);
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-emblem-spin {
+    animation: none;
+  }
+
+  .mc-alink-slot,
+  .mc-alink-line::after,
+  .mc-scroll-progress-wrap,
+  .mc-cursor-layer,
+  .mc-cursor-ring {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "@/animations/gsap";
 import { Container } from "@/components/Container";
+import { AnimatedLink } from "@/components/motion";
 import { getServicePath, ROUTES } from "@/config/routes";
 import { SERVICES } from "@/content/services";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -81,23 +81,7 @@ export function ServicesShowcaseSection() {
             <span aria-hidden="true">/</span>
             <span>Services Showcase</span>
           </h2>
-          <Link to={ROUTES.services} className="editorial-link text-sm">
-            <span>All Services</span>
-            <svg
-              className="editorial-link-arrow"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <AnimatedLink to={ROUTES.services} label="All Services" className="text-sm" />
         </div>
 
         <div className="border-t border-line">
@@ -153,32 +137,21 @@ export function ServicesShowcaseSection() {
                         </p>
 
                         <div className="pt-1">
-                          <Link
+                          <AnimatedLink
                             to={getServicePath(service.slug)}
                             tabIndex={isOpen ? 0 : -1}
-                            className="editorial-link text-primary"
-                          >
-                            <span>Explore {service.title}</span>
-                            <svg
-                              className="editorial-link-arrow"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </Link>
+                            label={`Explore ${service.title}`}
+                            cursor="explore"
+                            className="text-primary"
+                          />
                         </div>
                       </div>
 
                       <div className="lg:col-span-6">
-                        <div className="srv-media-frame aspect-[1024/572] w-full overflow-hidden bg-surface-low">
+                        <div
+                          data-cursor="view"
+                          className="srv-media-frame aspect-[1024/572] w-full overflow-hidden bg-surface-low"
+                        >
                           <img
                             src={service.media.src}
                             alt={service.media.alt}
