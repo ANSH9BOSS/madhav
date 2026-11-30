@@ -1,0 +1,58 @@
+/*
+ * Centralized design tokens for Madhav Creatix — The Digital Growth Studio.
+ * Brand colors preserved directly from the original studio identity.
+ */
+
+:root {
+  /* Original brand palette */
+  --color-bg: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-low: #0e0e0e;
+  --color-surface-high: #161616;
+
+  --color-ink: #f4f4f2;
+  --color-ink-dim: #a3a3a0;
+  --color-ink-faint: #6b6b68;
+
+  --color-primary: #f6d475;
+  --color-primary-ink: #221a00;
+
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Responsive editorial type scale */
+  --text-display-hero: clamp(2.75rem, 6.2vw, 6.25rem);
+  --text-display-section: clamp(2rem, 4vw, 3.75rem);
+  --text-display-sub: clamp(1.5rem, 2.4vw, 2.25rem);
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Spatial system & edge-to-edge gutters */
+  --gutter-x: clamp(1.25rem, 4vw, 4rem);
+  --container-max: 90rem;
+  --container-reading: 72rem;
+  --section-space-sm: clamp(3.5rem, 7vw, 6rem);
+  --section-space-md: clamp(5rem, 10vw, 9rem);
+  --section-space-lg: clamp(6.5rem, 13vw, 12rem);
+
+  /* Motion rhythm */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 720ms;
+
+  /* Layer scale */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-overlay: 30;
+  --z-header: 40;
+  --z-modal: 50;
+  --z-intro: 60;
+}

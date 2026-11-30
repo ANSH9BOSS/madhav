@@ -1,11 +1,24 @@
-<div align="center">
+# Madhav Creatix — The Digital Growth Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Modular agency web application built with React, TypeScript, Vite, Tailwind CSS, React Router, GSAP, and Lenis.
 
-  <h1>Built with AI Studio</h2>
+## Scripts
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Architecture
 
-</div>
+- `src/pages/` — Route views (`Home`, `About`, `Services`, `ServiceDetail`, `Work`, `Contact`, `NotFound`)
+- `src/layouts/` — Shared application layout integrating `FolioFoldMenu`, `CinematicIntro`, and Lenis smooth scrolling
+- `src/components/` — `HeroSection`, `CinematicIntro`, `FolioFoldMenu`, layout primitives, and brand components
+- `src/animations/` — Reusable GSAP, ScrollTrigger, and Lenis utilities with reduced-motion guards
+- `src/hooks/` — `useIntroState`, `useReducedMotion`, `useLenis`, `useDocumentTitle`
+- `src/assets/` — Typed manifest of preserved local brand, studio, service, client, and channel media
+- `src/styles/` — Centralized design tokens (`tokens.css`) and Tailwind CSS v4 global stylesheet (`global.css`)
+- `src/config/` — Route definitions and site metadata
+- `src/content/` — Preserved original business, service, client, channel, and pricing data

@@ -1,0 +1,43 @@
+export const BUSINESS_INFO = {
+  name: "Madhav Creatix",
+  tagline: "The Digital Growth Studio",
+  location: {
+    city: "Motihari",
+    state: "Bihar",
+    country: "India",
+    postalCode: "845401",
+    formatted: "Motihari, Bihar, India — 845401",
+  },
+  contact: {
+    phoneDisplay: "+91 9113165802",
+    phoneHref: "tel:+919113165802",
+    whatsappNumber: "919113165802",
+    whatsappUrl: "https://wa.me/919113165802",
+    email: "madhavcreatix@gmail.com",
+    emailHref: "mailto:madhavcreatix@gmail.com",
+    hours: "Mon – Sat, 09:00 AM – 07:00 PM IST",
+  },
+  social: {
+    instagramUrl: "https://www.instagram.com/motihari_waale/",
+    instagramLabel: "@motihari_waale",
+  },
+  facts: {
+    yearsExperience: "7+",
+    verifiedYoutubeSubscribers: "693K+",
+    featuredClientProjects: 9,
+  },
+  partnerNames: [
+    "Motihari Wale",
+    "Tatya Guddu",
+    "Vlogger Raju",
+    "Grow With Chitranjan",
+    "Adarsh Car Driving School",
+    "KD Handloom Store",
+    "Hejal Homes",
+    "Kajal Sharma Makeover",
+    "Construction Mart",
+    "AbhyaasIIT",
+    "Rameshwar's Annapurna",
+    "DS Bangles Store",
+  ],
+} as const;
